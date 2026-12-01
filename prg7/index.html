@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JSON, CSV and Hash Converter</title>
+    <style>
+        body { font-family: Arial; background: #eef2f7; margin: 25px; }
+        h2 { text-align: center; color: #234; }
+        .box { background: white; padding: 15px; margin: 12px auto;
+               max-width: 900px; border-radius: 8px; }
+        textarea { width: 98%; height: 45px; margin: 8px 0; }
+        button { background: #2459a9; color: white; padding: 8px 14px;
+                 border: none; border-radius: 5px; cursor: pointer; }
+        .result { display: inline-block; margin: 8px; color: green;
+                  overflow-wrap: anywhere; }
+    </style>
+</head>
+<body>
+
+<h2>JSON, CSV and Hash Converter</h2>
+
+<div class="box">
+    <b>1. JSON to Object</b><br>
+    <textarea id="j">{"name":"John","age":25}</textarea><br>
+    <button onclick="convertObject()">Convert</button>
+    <span class="result" id="r1"></span>
+</div>
+
+<div class="box">
+    <b>2. JSON to Date</b><br>
+    <textarea id="d">{"date":"2026-10-22"}</textarea><br>
+    <button onclick="convertDate()">Convert</button>
+    <span class="result" id="r2"></span>
+</div>
+
+<div class="box">
+    <b>3. JSON to CSV</b><br>
+    <textarea id="jc">[{"name":"John","age":25},{"name":"Mary","age":22}]</textarea><br>
+    <button onclick="jsonToCsv()">Convert</button>
+    <span class="result" id="r3"></span>
+</div>
+
+<div class="box">
+    <b>4. CSV to JSON</b><br>
+    <textarea id="c">name,age
+John,25
+Mary,22</textarea><br>
+    <button onclick="csvToJson()">Convert</button>
+    <span class="result" id="r4"></span>
+</div>
+
+<div class="box">
+    <b>5. Create SHA-256 Hash</b><br>
+    <textarea id="m">hello</textarea><br>
+    <button onclick="createHash()">Create Hash</button>
+    <span class="result" id="r5"></span>
+</div>
+
+<script>
+function convertObject() {
+    try {
+        let obj = JSON.parse(document.getElementById("j").value);
+        document.getElementById("r1").textContent = JSON.stringify(obj);
+    } catch {
+        document.getElementById("r1").textContent = "Invalid JSON";
+    }
+}
+
+function convertDate() {
+    try {
+        let obj = JSON.parse(document.getElementById("d").value);
+        let date = new Date(obj.date);
+        document.getElementById("r2").textContent =
+            isNaN(date.getTime()) ? "Invalid date" : date.toDateString();
+    } catch {
+        document.getElementById("r2").textContent = "Invalid JSON";
+    }
+}
+
+function jsonToCsv() {
+    try {
+        let arr = JSON.parse(document.getElementById("jc").value);
+        let keys = Object.keys(arr[0]);
+        let csv = [keys.join(","), ...arr.map(row =>
+            keys.map(key => row[key]).join(",")
+        )].join(" | ");
+        document.getElementById("r3").textContent = csv;
+    } catch {
+        document.getElementById("r3").textContent = "Invalid JSON";
+    }
+}
+
+function csvToJson() {
+    try {
+        let lines = document.getElementById("c").value.trim().split(/\r?\n/);
+        let keys = lines[0].split(",");
+        let arr = lines.slice(1).map(line => {
+            let values = line.split(",");
+            let obj = {};
+            keys.forEach((key, i) => obj[key.trim()] = values[i]?.trim() || "");
+            return obj;
+        });
+        document.getElementById("r4").textContent = JSON.stringify(arr);
+    } catch {
+        document.getElementById("r4").textContent = "Invalid CSV";
+    }
+}
+
+async function createHash() {
+    let result = document.getElementById("r5");
+    result.textContent = "Creating hash...";
+
+    try {
+        let response = await fetch("/hash", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                message: document.getElementById("m").value
+            })
+        });
+
+        let text = await response.text();
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status + ": " + text);
+        }
+
+        let data = JSON.parse(text);
+        result.textContent = data.hash || data.error || text;
+    } catch (error) {
+        result.textContent = "Hash error: " + error.message;
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        body {
+            background-color: lightgray;
+            font-family: Arial;
+        }
+
+        h2 {
+            color: blue;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        table {
+            background-color: white;
+            padding: 20px;
+            border: 2px solid black;
+        }
+
+        td {
+            padding: 8px;
+            font-size: 16px;
+            color: darkblue;
+        }
+
+        input, select, textarea {
+            padding: 6px;
+            background-color: #f0f8ff;
+            border: 1px solid gray;
+        }
+
+        .button {
+            background-color: green;
+            color: white;
+            font-size: 16px;
+            padding: 8px 20px;
+        }
+    </style>
+
+</head>
+<body>
+    <h2>Student Registration Form</h2>
+    <form>
+        <table align="center">
+            <tr>
+                <td>First Name:</td>
+                <td>
+                    <input type="text" name="fname">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Last Name:</td>
+                <td>
+                    <input type="text" name="lname">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Password:</td>
+                <td>
+                    <input type="password" name="password">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Email:</td>
+                <td>
+                    <input type="email" name="email">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Phone Number:</td>
+                <td>
+                    <input type="tel" name="phone">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Date of Birth:</td>
+                <td>
+                    <input type="date" name="dob">
+                </td>
+            </tr>
+
+            <tr>
+                <td>Gender:</td>
+                <td>
+                    <input type="radio" name="gender"> Male
+                    <input type="radio" name="gender"> Female
+                </td>
+            </tr>
+
+            <tr>
+                <td>Hobbies:</td>
+                <td>
+                    <input type="checkbox"> Reading
+                    <input type="checkbox"> Sports
+                    <input type="checkbox"> Music
+                </td>
+            </tr>
+
+            <tr>
+                <td>Course:</td>
+                <td>
+                    <select name="course">
+                        <option>Select Course</option>
+                        <option>CSE</option>
+                        <option>ISE</option>
+                        <option>AIML</option>
+                        <option>ECE</option>
+                    </select>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Address:</td>
+                <td>
+                    <textarea rows="4" cols="25"></textarea>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Upload Photo:</td>
+                <td>
+                    <input type="file">
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Register" class="button">
+                    <input type="reset" value="Clear" class="button">
+                </td>
+            </tr>
+        </table>
+    </form>
+</body>
+</html>

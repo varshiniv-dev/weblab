@@ -1,0 +1,59 @@
+/* Element selector - applies to all h2 elements */
+h2 {
+    color: blue;
+    text-align: center;
+}
+
+/* Element selector */
+h3 {
+    color: green;
+}
+
+/* Element selector */
+hr {
+    border: 2px solid orange;
+}
+
+/* Element selector */
+p {
+    font-size: 18px;
+    color: #333;
+}
+
+/* Element selector */
+div {
+    background-color: lightgray;
+    padding: 15px;
+    margin: 10px;
+}
+
+/* Element selector */
+span {
+    color: red;
+    font-weight: bold;
+}
+
+/* Element selector */
+time {
+    color: purple;
+    font-style: italic;
+}
+
+/* Element selector */
+img {
+    width: 200px;
+    height: 120px;
+    border: 3px solid black;
+}
+
+/* Element selector */
+a {
+    color: blue;
+    text-decoration: none;
+}
+
+a:hover {
+    color: red;
+    text-decoration: underline;
+}
+

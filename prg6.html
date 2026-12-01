@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Simple Calculator</title>
+
+    <style>
+        /* Page design */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        /* Calculator box */
+        .calculator {
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        /* Input boxes */
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            font-size: 16px;
+        }
+
+        /* Buttons */
+        button {
+            width: 140px;
+            padding: 10px;
+            margin: 5px;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #388E3C;
+        }
+
+        /* Result area */
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <h2>Simple Calculator</h2>
+
+        <!-- Input numbers -->
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <!-- Operations -->
+        <button onclick="add()">Sum (+)</button>
+        <button onclick="subtract()">Difference (-)</button>
+        <button onclick="multiply()">Product (×)</button>
+        <button onclick="divide()">Quotient (÷)</button>
+        <button onclick="remainder()">Remainder (%)</button>
+        <button onclick="power()">Power (^)</button>
+        <button onclick="squareRoot()">Square Root (√)</button>
+        <button onclick="square()">Square (x²)</button>
+
+        <!-- Result -->
+       	 <div id="result">Result will appear here</div>
+    </div>
+   
+ <script>
+        // Get numbers from input boxes
+            function getNumbers() {
+            	let a = Number(document.getElementById("num1").value);
+            	let b = Number(document.getElementById("num2").value);
+            return [a, b];
+        }
+
+        // 1. Sum
+        function add() 
+{
+            	let [a, b] = getNumbers();
+            	document.getElementById("result").innerHTML =
+               	 "Sum = " + (a + b);
+        	}
+
+
+        // 2. Difference
+        function subtract() {
+            let [a, b] = getNumbers();
+            document.getElementById("result").innerHTML =
+                "Difference = " + (a - b);
+        }
+
+
+        // 3. Product
+        function multiply() {
+            let [a, b] = getNumbers();
+            document.getElementById("result").innerHTML =
+                "Product = " + (a * b);
+        }
+
+
+        // 4. Quotient
+        function divide() {
+            let [a, b] = getNumbers();
+            if (b === 0) {
+                document.getElementById("result").innerHTML =
+                    "Cannot divide by zero";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Quotient = " + (a / b);
+            }
+        }
+        // 5. Remainder
+        function remainder() {
+            let [a, b] = getNumbers();
+
+            if (b === 0) {
+                document.getElementById("result").innerHTML =
+                    "Cannot find remainder with zero";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Remainder = " + (a % b);
+            }
+        }
+
+        // 6. Power
+        function power() {
+            let [a, b] = getNumbers();
+            document.getElementById("result").innerHTML =
+                "Power = " + (a ** b);
+        }
+
+        // 7. Square Root
+        function squareRoot() {
+            let a = Number(document.getElementById("num1").value);
+            if (a < 0) {
+                document.getElementById("result").innerHTML =
+                    "Square root of negative number is not possible";
+            } else {
+                document.getElementById("result").innerHTML =
+                    "Square Root = " + Math.sqrt(a);
+            }
+        }
+
+        // 8. Square
+        function square() {
+            let a = Number(document.getElementById("num1").value);
+
+            document.getElementById("result").innerHTML =
+                "Square = " + (a * a);
+        }
+
+    </script>
+</body>
+</html>

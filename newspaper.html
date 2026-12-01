@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Daily News</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            color: #222;
+        }
+
+        header {
+            background: #17365d;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        nav {
+            background: #222;
+            text-align: center;
+            padding: 8px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #ffd966;
+        }
+
+        main {
+            width: 94%;
+            max-width: 1100px;
+            margin: 12px auto;
+        }
+
+        section {
+            background: white;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        section h2 {
+            color: #17365d;
+            font-size: 20px;
+            margin: 0 0 10px;
+            border-bottom: 2px solid #17365d;
+            padding-bottom: 5px;
+        }
+
+        .news-container {
+            display: flex;
+            gap: 15px;
+        }
+
+        article {
+            flex: 2;
+            background: #eef5fb;
+            padding: 12px;
+            border-left: 4px solid #17365d;
+            border-radius: 5px;
+        }
+
+        article h3 {
+            color: #b22222;
+            margin: 0 0 6px;
+            font-size: 20px;
+        }
+
+        article p {
+            font-size: 14px;
+            line-height: 1.4;
+            text-align: justify;
+            margin: 6px 0;
+        }
+
+        aside {
+            flex: 1;
+            background: #fff2cc;
+            padding: 12px;
+            border: 1px solid #d6b656;
+            border-radius: 5px;
+        }
+
+        aside h3 {
+            color: #7f6000;
+            margin: 0 0 5px;
+            font-size: 18px;
+        }
+
+        aside ul {
+            margin: 5px 0;
+            padding-left: 20px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        figure {
+            margin: 10px 0 0;
+            text-align: center;
+        }
+
+        figure img {
+            width: 100%;
+            max-width: 500px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        figcaption {
+            font-size: 12px;
+            color: #555;
+            margin-top: 3px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        th, td {
+            border: 1px solid #999;
+            padding: 7px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background: #eef5fb;
+        }
+
+        tr:hover {
+            background: #d9ead3;
+        }
+
+        footer {
+            background: #17365d;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 12px;
+        }
+
+        footer p {
+            margin: 3px;
+        }
+
+        @media (max-width: 700px) {
+            .news-container {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 4px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>THE DAILY NEWS</h1>
+        <p>Your Trusted Source for Today's Latest News</p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">National</a>
+        <a href="#">Technology</a>
+        <a href="#">Sports</a>
+        <a href="#">Contact</a>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- TOP STORY -->
+        <section>
+            <h2>Today's Top Story</h2>
+
+            <div class="news-container">
+
+                <!-- ARTICLE -->
+                <article>
+                    <h3>Technology is Changing the Future</h3>
+
+                    <p>
+                        Technology has become an important part of modern life.
+                        Artificial Intelligence, Cloud Computing and IoT are
+                        transforming the way people work and communicate.
+                    </p>
+
+                    <p>
+                        Organizations are adopting new technologies to improve
+                        productivity and solve real-world problems.
+                    </p>
+
+                    <!-- FIGURE -->
+                    <figure>
+                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475"
+                             alt="Modern technology">
+                        <figcaption>
+                            Figure 1: Technology in modern society
+                        </figcaption>
+                    </figure>
+                </article>
+
+                <!-- ASIDE -->
+                <aside>
+                    <h3>Quick Updates</h3>
+                    <ul>
+                        <li>New technology trends emerge</li>
+                        <li>Cloud computing continues to grow</li>
+                        <li>AI applications increase</li>
+                        <li>Cybersecurity becomes important</li>
+                        <li>Digital education expands</li>
+                    </ul>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- TABLE -->
+        <section>
+            <h2>Today's News Highlights</h2>
+
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Headline</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>Technology</td>
+                    <td>AI Technology Continues to Grow</td>
+                    <td>10:00 AM</td>
+                    <td>Latest</td>
+                </tr>
+
+                <tr>
+                    <td>Sports</td>
+                    <td>India Wins an Exciting Match</td>
+                    <td>11:30 AM</td>
+                    <td>Latest</td>
+                </tr>
+
+                <tr>
+                    <td>Education</td>
+                    <td>New Digital Learning Programs</td>
+                    <td>01:00 PM</td>
+                    <td>Updated</td>
+                </tr>
+
+                <tr>
+                    <td>Business</td>
+                    <td>Markets Show Positive Growth</td>
+                    <td>02:30 PM</td>
+                    <td>Updated</td>
+                </tr>
+            </table>
+        </section>
+
+        <!-- ABOUT -->
+        <section>
+            <h2>About This Newspaper</h2>
+
+            <article>
+                <h3>Reliable Information</h3>
+                <p>
+                    The Daily News provides information about technology,
+                    education, sports and business in a simple and
+                    understandable format.
+                </p>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 The Daily News. All Rights Reserved.</p>
+        <p>Designed using HTML5 Semantic Elements</p>
+    </footer>
+
+</body>
+</html>
+
+
+
